@@ -1,0 +1,28 @@
+create database Empresax;
+use Empresax;
+
+create table Clientes(
+CPF varchar(30),
+Nome varchar(30),
+Data_de_Nascimento varchar(30),
+Endereço varchar(30),
+CEP varchar(30),
+Bairro varchar(30),
+Cidade varchar(30),
+UF varchar(2)
+);
+
+alter table Clientes add column ultima_compra varchar(20);
+
+insert into Clientes (CPF, Nome, Data_de_Nascimento, Endereço, CEP, Bairro, Cidade, UF) values 
+(04496332780, 'João_da_Silva', 25/11/1969,'Rua_Antônio_Numes', 88045963, 'Palmeiras', 'Londrina', 'PR'),
+(05485031490, 'Ana_Regina_Fagundes', 21/09/1986, 'Rua_Palmeias_Novas', 88078923, 'Leblon', 'Rio_de_Janeiro', 'RJ'),
+(03350314905, 'Fernando_Soares', 05/03/1990, 'Rua_Palmeias_Novas', 88048917, 'Copacabana', 'Rio_de_Janeiro', 'RJ');
+
+select CPF, Nome, Data_de_Nascimento, Endereço, CEP, Bairro, Cidade, UF, ultima_compra
+from Clientes where cidade = 'Rio_de_Janeiro';
+
+select CPF, Nome, Data_de_Nascimento, Endereço, CEP, Bairro, Cidade, UF, ultima_compra
+from Clientes where cidade = 'Londrina';
+
+select * from Clientes;
